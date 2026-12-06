@@ -1,0 +1,15 @@
+# Налаштування хостингу Render (https://render.com).
+# Render читає цей файл, коли створюєш Blueprint з репозиторію,
+# і сам налаштовує сервер: встановлює пакети і запускає npm start.
+services:
+  - type: web
+    name: fragomania
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/meta
+    envVars:
+      # пароль адмінки: Render попросить ввести його під час створення
+      - key: ADMIN_PASSWORD
+        sync: false
