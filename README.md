@@ -69,6 +69,7 @@ fragomania/
 │       ├── preferences.js  підбір за вподобаннями
 │       ├── wishlist.js     список бажань
 │       ├── fragrance-page.js, boutiques.js, article.js
+├── scripts/normalize-images.js  вирівнювання фото флаконів під формат сайту
 └── docs/test-cases.md      тест-кейси
 ```
 
@@ -117,6 +118,15 @@ Wish list зберігається на сервері окремо для ко�
 }
 ```
 `fam`: Incense | Amber | Woody | Leather | Floral. `season`: Cold | Warm | Any. `sweet` від 0 до 5, `int` від 1 до 5.
+
+### Фото флакона
+
+Усі фото мають однаковий формат: 800×960, білий фон, флакон по центру (~70% висоти кадру). Інакше в арці флакон виглядатиме завеликим або обрізаним.
+Будь-яке фото можна вирівняти автоматично. Скрипт прибере білі поля, підбере розмір флакона, збереже `.webp` і оновить шлях у `data/fragrances.json`:
+
+```
+node scripts/normalize-images.js my-perfume.jpg
+```
 
 ## Розподіл ролей
 

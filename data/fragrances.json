@@ -613,7 +613,7 @@
     "int": 5,
     "season": "Cold",
     "desc": "Ром, чорний шоколад, кава і гіркий мигдаль. Піратський еліксир із черепом на шкатулці — солодкий і фатальний.",
-    "img": "/images/kilian-black-phantom.jpg"
+    "img": "/images/kilian-black-phantom.webp"
   },
   {
     "id": "kilian-angels-share",
@@ -640,7 +640,7 @@
     "int": 4,
     "season": "Cold",
     "desc": "Витриманий коньяк у дубовій бочці з корицею, праліне і теплою ваніллю.",
-    "img": "/images/kilian-angels-share.jpg"
+    "img": "/images/kilian-angels-share.webp"
   },
   {
     "id": "kilian-dark-lord",
@@ -704,7 +704,7 @@
     "int": 4,
     "season": "Cold",
     "desc": "Пряне яблуко, кардамон і глибока ванільно-деревна база з королівським шлейфом.",
-    "img": "/images/pdm-layton.jpg"
+    "img": "/images/pdm-layton.webp"
   },
   {
     "id": "pdm-herod",
@@ -735,7 +735,7 @@
     "int": 4,
     "season": "Cold",
     "desc": "Димне листя тютюну, кориця, ладан і стручкова ваніль. Густий і оксамитовий.",
-    "img": "/images/pdm-herod.jpg"
+    "img": "/images/pdm-herod.webp"
   },
   {
     "id": "initio-side-effect",
@@ -762,7 +762,7 @@
     "int": 5,
     "season": "Cold",
     "desc": "П'янкий коктейль із рому, тютюну, кориці й шафрану. Гіпнотичний і провокативний.",
-    "img": "/images/initio-side-effect.jpg"
+    "img": "/images/initio-side-effect.webp"
   },
   {
     "id": "byredo-bibliotheque",
@@ -790,7 +790,7 @@
     "int": 3,
     "season": "Cold",
     "desc": "Запах старої бібліотеки: пожовклий папір, шкіряні палітурки книг, темна слива і пачулі.",
-    "img": "/images/byredo-bibliotheque.jpg"
+    "img": "/images/byredo-bibliotheque.webp"
   },
   {
     "id": "pdm-carlisle",
@@ -820,7 +820,7 @@
     "int": 5,
     "season": "Cold",
     "desc": "Темна троянда, шафран, пачулі й смолистий опопонакс у чорному матовому флаконі.",
-    "img": "/images/pdm-carlisle.jpg"
+    "img": "/images/pdm-carlisle.webp"
   },
   {
     "id": "initio-oud-for-greatness",
@@ -846,7 +846,7 @@
     "int": 5,
     "season": "Cold",
     "desc": "Концентрований натуральний уд із дорогоцінним шафраном, лавандою та пачулі.",
-    "img": "/images/initio-oud-for-greatness.jpg"
+    "img": "/images/initio-oud-for-greatness.webp"
   },
   {
     "id": "byredo-black-saffron",
@@ -874,7 +874,7 @@
     "int": 4,
     "season": "Cold",
     "desc": "Шафран, ялівець, темна фіалка і м'яка шкіра з відтінком стиглої малини.",
-    "img": "/images/byredo-black-saffron.jpg"
+    "img": "/images/byredo-black-saffron.webp"
   },
   {
     "id": "creed-aventus",
@@ -906,7 +906,7 @@
     "int": 4,
     "season": "Any",
     "desc": "Легендарний димно-фруктовий шипр із березовим дьогтем, дубовим мохом і чорною смородиною.",
-    "img": "/images/creed-aventus.jpg"
+    "img": "/images/creed-aventus.webp"
   },
   {
     "id": "creed-royal-oud",
@@ -935,7 +935,7 @@
     "int": 4,
     "season": "Cold",
     "desc": "Сухий аристократичний кедр, рожевий перець і благородний уд. Аромат мармуру й старого дерева.",
-    "img": "/images/creed-royal-oud.jpg"
+    "img": "/images/creed-royal-oud.webp"
   },
   {
     "id": "mancera-red-tobacco",
@@ -969,7 +969,7 @@
     "int": 5,
     "season": "Cold",
     "desc": "Потужний кубинський тютюн, кориця, ладан і уд. Один із найстійкіших ароматів у ніші.",
-    "img": "/images/mancera-red-tobacco.jpg"
+    "img": "/images/mancera-red-tobacco.webp"
   },
   {
     "id": "amouage-interlude-man",
@@ -1000,7 +1000,7 @@
     "int": 5,
     "season": "Cold",
     "desc": "«Синій звір»: густий оманський ладан, смоли, орегано і димна шкіра.",
-    "img": "/images/amouage-interlude-man.jpg"
+    "img": "/images/amouage-interlude-man.webp"
   },
   {
     "id": "amouage-memoir-woman",
@@ -1035,7 +1035,7 @@
     "int": 5,
     "season": "Cold",
     "desc": "Гіркий полин, ладан, гвоздика і темна шкіра. Готичний, меланхолійний і чаклунський.",
-    "img": "/images/amouage-memoir-woman.jpg"
+    "img": "/images/amouage-memoir-woman.webp"
   },
   {
     "id": "mfk-baccarat-rouge-540",
@@ -1062,7 +1062,7 @@
     "int": 5,
     "season": "Any",
     "desc": "Гіркий мигдаль, шафран, сіра амбра і кедр. Кришталева солодкість із мінеральним шлейфом.",
-    "img": "/images/mfk-baccarat-rouge-540.jpg"
+    "img": "/images/mfk-baccarat-rouge-540.webp"
   },
   {
     "id": "mfk-oud-satin-mood",
@@ -1089,7 +1089,7 @@
     "int": 5,
     "season": "Cold",
     "desc": "Темна оксамитова троянда, огорнута лаоським удом, бензоїном і густою ваніллю.",
-    "img": "/images/mfk-oud-satin-mood.jpg"
+    "img": "/images/mfk-oud-satin-mood.webp"
   },
   {
     "id": "nishane-hacivat",
@@ -1118,7 +1118,7 @@
     "int": 5,
     "season": "Any",
     "desc": "Глибокий дубовий мох, суха деревина й іскристий ананас зі стамбульським характером.",
-    "img": "/images/nishane-hacivat.jpg"
+    "img": "/images/nishane-hacivat.webp"
   },
   {
     "id": "nishane-ani",
@@ -1151,7 +1151,7 @@
     "int": 5,
     "season": "Cold",
     "desc": "Пряний імбир, зелений кардамон і чорна смородина на димній ванільно-смолистій базі.",
-    "img": "/images/nishane-ani.jpg"
+    "img": "/images/nishane-ani.webp"
   },
   {
     "id": "zoologist-squid",
@@ -1180,7 +1180,7 @@
     "int": 4,
     "season": "Cold",
     "desc": "Чорнило каракатиці, холодний церковний ладан, морська сіль і сіра амбра. Безодня океану.",
-    "img": "/images/zoologist-squid.jpg"
+    "img": "/images/zoologist-squid.webp"
   },
   {
     "id": "nasomatto-baraonda",
@@ -1206,6 +1206,6 @@
     "int": 5,
     "season": "Cold",
     "desc": "П'янкий, густий односолодовий віскі, витриманий у старій дубовій бочці, з теплими амбровими й деревними відтінками.",
-    "img": "/images/nasomatto-baraonda-9369.jpg"
+    "img": "/images/nasomatto-baraonda-9369.webp"
   }
 ]
