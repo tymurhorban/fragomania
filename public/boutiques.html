@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Бутіки — Fragomania</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="orn" viewBox="0 0 180 14"><path d="M0 7H66M114 7H180" fill="none" stroke="currentColor" stroke-width="1"/><path d="M90 1 96 7 90 13 84 7Z" fill="currentColor"/><path d="M78 7 81 4 84 7 81 10Z M96 7 99 4 102 7 99 10Z" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="71" cy="7" r="1.4" fill="currentColor"/><circle cx="109" cy="7" r="1.4" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top band">
+  <div class="in">
+    <a class="brand" href="index.html">FRAGOMANIA</a>
+    <nav class="main" aria-label="Розділи">
+      <a href="index.html#fragrances">Fragrances</a>
+      <a href="index.html#notes">Notes</a>
+      <a href="index.html#preferences">Preferences</a>
+      <a href="index.html#wishlist">Wish list</a>
+      <a href="boutiques.html" aria-current="page">Boutiques</a>
+    </nav>
+    <a class="wl" href="index.html#wishlist" aria-label="Список бажань">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 14.6 3.5 8.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.5 1.9c0 5.7-8.5 11.6-8.5 11.6Z"/></svg>
+      <span class="count" id="wcount">0</span>
+    </a>
+  </div>
+</header>
+
+<main class="band">
+  <div class="in">
+    <nav class="crumbs" aria-label="Шлях"><a href="index.html">Головна</a><i></i><span>Бутіки</span></nav>
+  </div>
+  <section class="sec" style="padding-top:clamp(40px,6vw,80px)">
+    <div class="in">
+      <div class="sec-head"><span class="cap">Find us</span><h1 class="sec-h1" style="font-family:var(--f-mark);font-weight:400;font-size:clamp(2.3rem,5.4vw,4.6rem);line-height:1.04">Boutiques</h1><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><p class="lead">Перша точка відкриється у Львові 4 січня 2027. Обери місто й підпишись, щоб першим дізнатися новини.</p></div>
+
+      <div class="shops" id="shops" role="tablist" aria-label="Міста"></div>
+
+      <div class="city" id="city" role="tabpanel" aria-live="polite">
+        <div>
+          <span class="cap" id="cType"></span>
+          <h3 id="cName" style="margin-top:10px"></h3>
+          <div class="facts" id="cFacts"></div>
+          <p class="desc" id="cDesc"></p>
+          <form class="notify" id="notify" novalidate>
+            <label class="vh" for="email">Електронна пошта</label>
+            <input id="email" type="email" placeholder="твоя@пошта.com" autocomplete="email">
+            <button class="btn solid" type="submit">Повідомити мене</button>
+            <span class="err" id="err" role="alert"></span>
+          </form>
+          <a class="btn solid" id="route" href="#" target="_blank" rel="noopener" style="margin-top:26px" hidden>Прокласти маршрут</a>
+        </div>
+        <div class="map" id="map"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <div class="foot-mark" aria-hidden="true">FRAGOMANIA</div>
+    <p class="foot-motto">Nocte florent odores &middot; уночі аромати розквітають</p>
+    <div class="foot-row">
+      <nav aria-label="Футер"><a href="index.html#fragrances">Fragrances</a><a href="index.html#notes">Notes</a><a href="index.html#preferences">Preferences</a><a href="index.html#wishlist">Wish list</a><a href="boutiques.html">Boutiques</a><a href="index.html#journal">Chronicles</a></nav>
+      <span>&copy; 2026 Fragomania &middot; фото флаконів належать їхнім брендам</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/constants.js"></script>
+<script src="js/core.js"></script>
+<script src="js/boutiques.js"></script>
+</body>
+</html>

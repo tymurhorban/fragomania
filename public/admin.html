@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fragomania — Адмін-панель</title>
+  <style>
+    :root {
+      --bg: #0c0a09; --panel: #161311; --line: #2a2420;
+      --ink: #f3ede4; --mut: #9a8f82; --gold: #c9a86a; --danger: #b84a39;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink);
+      padding: 32px 24px; max-width: 1180px; margin: 0 auto;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 28px;
+    }
+    h1 { font-size: 22px; font-weight: 500; letter-spacing: 0.04em; }
+    a.back { color: var(--gold); text-decoration: none; font-size: 14px; }
+    .layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+    .box {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 24px;
+    }
+    h2 { font-size: 16px; color: var(--gold); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    label { font-size: 12px; color: var(--mut); text-transform: uppercase; letter-spacing: 0.06em; }
+    input, select, textarea {
+      background: var(--bg); border: 1px solid var(--line); color: var(--ink);
+      padding: 10px 12px; border-radius: 8px; font-size: 14px; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    textarea { resize: vertical; min-height: 76px; }
+    .preview {
+      width: 90px; height: 110px; border: 1px dashed var(--line); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background: #fff; margin-top: 6px;
+    }
+    .preview img { width: 100%; height: 100%; object-fit: contain; }
+    button.submit {
+      width: 100%; background: var(--gold); color: #120f0c; border: none;
+      padding: 13px; border-radius: 8px; font-weight: 600; font-size: 14px;
+      cursor: pointer; margin-top: 6px;
+    }
+    button.submit:hover { filter: brightness(1.08); }
+    .status { margin-top: 12px; font-size: 13px; color: var(--gold); min-height: 18px; }
+    .list { display: flex; flex-direction: column; gap: 10px; max-height: 760px; overflow-y: auto; }
+    .item {
+      display: flex; align-items: center; gap: 12px; padding: 10px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+    }
+    .item img {
+      width: 44px; height: 54px; object-fit: contain; background: #fff;
+      border-radius: 6px; padding: 2px; flex-shrink: 0;
+    }
+    .item-info { flex: 1; min-width: 0; }
+    .item-info b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-info span { font-size: 12px; color: var(--mut); }
+    .actions { display: flex; gap: 6px; flex-shrink: 0; }
+    button.btn-sm {
+      background: transparent; border: 1px solid var(--line); color: var(--ink);
+      padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 12px;
+    }
+    button.btn-sm:hover { border-color: var(--gold); color: var(--gold); }
+    button.btn-sm.del:hover { border-color: var(--danger); color: var(--danger); }
+    .status.err { color: var(--danger); }
+    a.btn-sm { color: var(--ink); background: transparent; border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; font-size: 12px; }
+    a.btn-sm:hover { border-color: var(--gold); color: var(--gold); }
+    .noimg { width: 44px; height: 54px; border-radius: 6px; background: #2a2420; flex-shrink: 0; }
+    /* вхід */
+    .login { max-width: 380px; margin: 80px auto; }
+    .login p { color: var(--mut); font-size: 14px; margin-bottom: 16px; }
+    .login input { width: 100%; margin-bottom: 12px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FRAGOMANIA · Керування каталогом</h1>
+    <span>
+      <a class="back" href="/">&larr; Повернутися на сайт</a>
+      <button class="btn-sm" type="button" id="logout" hidden style="margin-left:12px">Вийти</button>
+    </span>
+  </header>
+
+  <!-- Вхід: пароль перевіряє сервер (POST /api/admin/login) -->
+  <form class="box login" id="loginForm">
+    <h2>Вхід в адмінку</h2>
+    <p>Тут можна додавати й видаляти аромати. Введи пароль адміністратора.</p>
+    <input type="password" id="pwd" placeholder="Пароль" autocomplete="current-password" required>
+    <button class="submit" type="submit">Увійти</button>
+    <div class="status" id="loginStatus"></div>
+  </form>
+
+  <div class="layout" id="panel" hidden>
+    <form class="box" id="addForm">
+      <h2>Додати новий парфум</h2>
+      <div class="row">
+        <div class="field">
+          <label>Парфумерний дім (Бренд) *</label>
+          <input name="house" placeholder="Напр. Parfums de Marly" required>
+        </div>
+        <div class="field">
+          <label>Назва аромату *</label>
+          <input name="name" placeholder="Напр. Layton" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Концентрація</label>
+          <input name="conc" value="Eau de Parfum" placeholder="Extrait de Parfum">
+        </div>
+        <div class="field">
+          <label>Рік випуску</label>
+          <input name="year" type="number" value="2020">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Родина аромату</label>
+          <select name="fam">
+            <option value="Woody">Деревні (Woody)</option>
+            <option value="Amber">Амброві (Amber)</option>
+            <option value="Incense">Ладанні (Incense)</option>
+            <option value="Leather">Шкіряні (Leather)</option>
+            <option value="Floral">Квіткові (Floral)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Сезон</label>
+          <select name="season">
+            <option value="Cold">Холодна пора (Cold)</option>
+            <option value="Warm">Тепла пора (Warm)</option>
+            <option value="Any">Будь-яка пора (Any)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Солодкість (0–5)</label>
+          <input name="sweet" type="number" min="0" max="5" value="3">
+        </div>
+        <div class="field">
+          <label>Інтенсивність / Шлейф (1–5)</label>
+          <input name="int" type="number" min="1" max="5" value="4">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Парфумер (необов'язково)</label>
+        <input name="nose" placeholder="Напр. Hamid Merati-Kashani">
+      </div>
+
+      <div class="field">
+        <label>Верхні ноти (через кому)</label>
+        <input name="top" placeholder="Apple, Lavender, Bergamot, Mandarin">
+      </div>
+      <div class="field">
+        <label>Ноти серця (через кому)</label>
+        <input name="heart" placeholder="Geranium, Violet, Jasmine">
+      </div>
+      <div class="field">
+        <label>Базові ноти (через кому)</label>
+        <input name="base" placeholder="Vanilla, Cardamom, Sandalwood, Pepper">
+      </div>
+
+      <div class="field">
+        <label>Опис аромату</label>
+        <textarea name="desc" placeholder="Короткий опис характеру парфуму..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Фото флакона (.webp, .png, .jpg, до 5 МБ)</label>
+        <input type="file" name="image" id="imgInput" accept="image/jpeg,image/png,image/webp">
+        <div class="preview" id="preview"><span style="color:#999;font-size:11px">Прев'ю</span></div>
+      </div>
+
+      <button class="submit" type="submit">Додати парфум у каталог</button>
+      <div class="status" id="status"></div>
+    </form>
+
+    <div class="box">
+      <h2>Усі аромати в базі (<span id="count">0</span>)</h2>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+
+  <!-- Прихований інпут для швидкої заміни фото -->
+  <input type="file" id="quickFile" accept="image/jpeg,image/png,image/webp" style="display:none">
+
+  <script>
+    /* =================================================================
+       Fragomania — адмінка: вхід, список ароматів, додавання, фото, видалення.
+       Пароль зберігається лише до закриття вкладки (sessionStorage)
+       і надсилається в заголовку X-Admin-Password.
+       ================================================================= */
+    const $ = (id) => document.getElementById(id);
+    const form = $('addForm'), listEl = $('list'), countEl = $('count'), statusEl = $('status');
+    const imgInput = $('imgInput'), preview = $('preview'), quickFile = $('quickFile');
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const PREVIEW_EMPTY = '<span style="color:#999;font-size:11px">Прев\'ю</span>';
+
+    let password = sessionStorage.getItem('fgm-admin') || '';
+    let targetUploadId = null;
+
+    /* запит з паролем; 401 → повертаємо на екран входу */
+    async function adminFetch(url, opts = {}) {
+      const res = await fetch(url, { ...opts, headers: { ...(opts.headers || {}), 'X-Admin-Password': password } });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) { logout('Сесія завершилась або пароль невірний.'); throw new Error(data.error); }
+      if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status);
+      return data;
+    }
+    function say(msg, isErr) { statusEl.textContent = msg; statusEl.classList.toggle('err', !!isErr); }
+
+    /* ---------- вхід / вихід ---------- */
+    function showPanel(on) {
+      $('loginForm').hidden = on;
+      $('panel').hidden = !on;
+      $('logout').hidden = !on;
+      if (on) loadList(); else $('pwd').focus();
+    }
+    function logout(msg) {
+      password = ''; sessionStorage.removeItem('fgm-admin');
+      $('loginStatus').textContent = msg || '';
+      showPanel(false);
+    }
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/admin/login', { method: 'POST', headers: { 'X-Admin-Password': $('pwd').value } });
+      if (res.ok) {
+        password = $('pwd').value; sessionStorage.setItem('fgm-admin', password);
+        $('pwd').value = ''; $('loginStatus').textContent = '';
+        showPanel(true);
+      } else {
+        $('loginStatus').textContent = 'Невірний пароль.';
+        $('loginStatus').classList.add('err');
+      }
+    });
+    $('logout').addEventListener('click', () => logout());
+
+    /* ---------- прев'ю фото у формі ---------- */
+    imgInput.addEventListener('change', () => {
+      const file = imgInput.files[0];
+      preview.innerHTML = file ? `<img src="${URL.createObjectURL(file)}" alt="">` : PREVIEW_EMPTY;
+    });
+
+    /* ---------- список ---------- */
+    async function loadList() {
+      const data = await fetch('/api/fragrances?sort=new').then((r) => r.json());
+      countEl.textContent = data.items.length;
+      listEl.innerHTML = data.items.map((f) => `
+        <div class="item">
+          ${f.img ? `<img src="${esc(f.img)}" alt="">` : '<div class="noimg"></div>'}
+          <div class="item-info">
+            <b>${esc(f.name)}</b>
+            <span>${esc(f.house)} · ${f.year} · ${esc(f.fam)}</span>
+          </div>
+          <div class="actions">
+            <a class="btn-sm" style="text-decoration:none" href="/fragrance.html?id=${encodeURIComponent(f.id)}" target="_blank">Відкрити</a>
+            <button class="btn-sm" type="button" data-photo="${esc(f.id)}">Фото</button>
+            <button class="btn-sm del" type="button" data-del="${esc(f.id)}" data-name="${esc(f.name)}">Видалити</button>
+          </div>
+        </div>`).join('');
+    }
+
+    listEl.addEventListener('click', async (e) => {
+      const ph = e.target.closest('[data-photo]');
+      if (ph) { targetUploadId = ph.dataset.photo; quickFile.value = ''; quickFile.click(); return; }
+      const del = e.target.closest('[data-del]');
+      if (del) {
+        if (!confirm(`Видалити «${del.dataset.name}» з каталогу?`)) return;
+        try { await adminFetch(`/api/fragrances/${encodeURIComponent(del.dataset.del)}`, { method: 'DELETE' }); say(`«${del.dataset.name}» видалено.`); loadList(); }
+        catch (err) { say('Помилка: ' + err.message, true); }
+      }
+    });
+
+    /* ---------- заміна фото ---------- */
+    quickFile.addEventListener('change', async () => {
+      const file = quickFile.files[0];
+      if (!file || !targetUploadId) return;
+      say('Завантаження фото...');
+      const fd = new FormData();
+      fd.append('image', file);
+      try { await adminFetch(`/api/fragrances/${encodeURIComponent(targetUploadId)}/image`, { method: 'POST', body: fd }); say('Фото оновлено!'); loadList(); }
+      catch (err) { say('Помилка: ' + err.message, true); }
+    });
+
+    /* ---------- додавання ---------- */
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      say('Збереження...');
+      try {
+        const data = await adminFetch('/api/fragrances', { method: 'POST', body: new FormData(form) });
+        say(`«${data.item.name}» додано до каталогу!`);
+        form.reset();
+        preview.innerHTML = PREVIEW_EMPTY;
+        loadList();
+      } catch (err) { say('Помилка: ' + err.message, true); }
+    });
+
+    /* якщо вже входили в цій вкладці — перевіряємо пароль ще раз */
+    if (password) {
+      fetch('/api/admin/login', { method: 'POST', headers: { 'X-Admin-Password': password } })
+        .then((r) => (r.ok ? showPanel(true) : logout()));
+    } else showPanel(false);
+  </script>
+</body>
+</html>

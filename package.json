@@ -1,0 +1,17 @@
+{
+  "name": "fragomania",
+  "version": "1.0.0",
+  "description": "Fragomania — довідник темних ароматів (навчальний командний проєкт)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.0"
+  }
+}
