@@ -5,8 +5,8 @@
 window.FGM = window.FGM || {};
 (function (FGM) {
 "use strict";
-FGM.FAMS = ['Incense', 'Amber', 'Woody', 'Leather', 'Floral'];
-FGM.FAM_UA = { Incense: 'Ладанні', Amber: 'Амброві', Woody: 'Деревні', Leather: 'Шкіряні', Floral: 'Квіткові' };
+FGM.FAMS = ['Incense', 'Amber', 'Woody', 'Leather', 'Floral', 'Aromatic', 'Aquatic'];
+FGM.FAM_UA = { Incense: 'Ладанні', Amber: 'Амброві', Woody: 'Деревні', Leather: 'Шкіряні', Floral: 'Квіткові', Aromatic: 'Ароматичні', Aquatic: 'Морські' };
 FGM.SEAS = { Cold: 'Холодна пора', Warm: 'Тепла пора', Any: 'Будь-яка пора' };
 FGM.LAYERS = {
   top:   { n: 'I',   t: 'Верхні ноти', k: 'Top',   d: 'Перше враження: цитруси, спеції, свіжі трави. Звучать перші 10–15 хвилин і швидко зникають.' },

@@ -9,9 +9,11 @@ var $ = FGM.$, esc = FGM.esc;
 if (!$('#results')) return;
 
 var P = { fams: ['Amber', 'Leather'], sweet: 4, int: 4, season: 'Cold' };
+/* залишаємо лише ті родини, що є в поточній темі */
+P.fams = P.fams.filter(function (f) { return FGM.famsHere().indexOf(f) > -1; });
 
 function renderControls() {
-  $('#pfams').innerHTML = FGM.FAMS.map(function (f) {
+  $('#pfams').innerHTML = FGM.famsHere().map(function (f) {
     return '<button class="chip" type="button" data-pf="' + f + '" aria-pressed="' + (P.fams.indexOf(f) > -1) + '">' + FGM.FAM_UA[f] + '</button>';
   }).join('');
   $('#pseason').innerHTML = ['Cold', 'Warm', 'Any'].map(function (s) {
@@ -25,7 +27,7 @@ function renderControls() {
 var top = [], reqNo = 0;
 function renderResults() {
   var my = ++reqNo;
-  FGM.api('/api/match/preferences', P).then(function (res) {
+  FGM.api('/api/match/preferences', { fams: P.fams, sweet: P.sweet, int: P.int, season: P.season, mood: FGM.mood }).then(function (res) {
     if (my !== reqNo) return;
     top = res.matches;
     $('#results').innerHTML = '<p class="cap" style="margin-bottom:8px">Найкращий збіг</p>' + top.map(function (x) {

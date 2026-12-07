@@ -1,0 +1,127 @@
+/* =====================================================================
+   Fragomania — прикраси тем. Малюнки створює js/decor.js, тут лише
+   розміщення, візерунки тла й анімації. Колір ліній завжди var(--bone)
+   поточної теми, тож прикраси перефарбовуються разом із темою.
+   ===================================================================== */
+
+/* ---------- спільне ---------- */
+.fgd-defs{position:absolute;width:0;height:0;overflow:hidden;color:var(--bone)}
+.deco,.wdeco,.deco-side,.deco-foot svg{color:var(--bone);pointer-events:none;overflow:visible}
+.deco *,.wdeco *,.deco-side *,.deco-foot *{vector-effect:non-scaling-stroke}
+.deco text,.wdeco text,.deco-side text,.deco-foot text{vector-effect:none}
+
+/* hero головної: між анімацією теми (z 0) і текстом (z 2) */
+.deco{position:absolute;inset:0;width:100%;height:100%}
+.deco-hero{z-index:1}
+.deco-anim{will-change:transform}
+.deco-foot{pointer-events:none}
+.deco-foot svg+svg{position:absolute;inset:0}
+.deco-hero.first{animation:fgIn 1.6s ease both}
+.deco-hero.first.deco-spin{animation:fgIn 1.6s ease both,fgSpin 48s linear infinite}
+
+/* підпис під вікном у hero лежить на «плашці» кольору тла, щоб прикраси за ним не заважали читати */
+html[data-deco] .hero .window .hint{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:100%;padding:3px 12px;background:var(--night);z-index:4}
+
+/* вікно-арка: прикраса рами поверх фото */
+.wdeco{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+@media (max-width:560px){.wdeco .out{display:none}}
+/* на телефоні вікно стоїть одразу під кнопками: даємо місце прикрасі над аркою (сова, хрест, мушля) */
+@media (max-width:640px){html[data-deco] .hero .window{margin-top:44px}}
+
+/* орнамент заголовків стає вищим, щоб умістити малюнок теми */
+html[data-deco] .orn{height:24px;width:190px}
+
+/* бічні прикраси заголовків секцій */
+.sec-head,.article>header{position:relative}
+.deco-side{position:absolute;top:50%;width:clamp(150px,17vw,250px);height:auto;aspect-ratio:3/2;transform:translateY(-50%);opacity:.92}
+.deco-side.l{left:0}
+.deco-side.r{right:0;transform:translateY(-50%) scaleX(-1)}
+.deco-side.r.nm{transform:translateY(-50%)}
+.article>header .deco-side{width:min(17vw,230px)}
+.article>header .deco-side.l{left:auto;right:calc(100% + 24px)}
+.article>header .deco-side.r{right:auto;left:calc(100% + 24px)}
+@media (max-width:1080px){.deco-side{display:none}}
+@media (max-width:1300px){.article>header .deco-side{display:none}}
+
+/* смуга-пейзаж над футером (у його верхньому відступі) */
+footer{position:relative}
+.deco-foot{position:absolute;left:0;right:0;bottom:100%;line-height:0}
+.deco-foot svg{display:block;width:100%;height:auto}
+
+/* герб над аркою кожної картки */
+html[data-deco] .card::before{content:"";position:absolute;left:50%;top:-34px;width:48px;height:28px;margin-left:-24px;background:var(--silver);
+  -webkit-mask:var(--crest) center/contain no-repeat;mask:var(--crest) center/contain no-repeat;pointer-events:none;opacity:.85}
+
+/* знак теми в біжучому рядку нот замість ромба */
+html[data-deco] .marq-track span::after{width:17px;height:17px;border:0;transform:none;background:currentColor;opacity:.8;
+  -webkit-mask:var(--glyph) center/contain no-repeat;mask:var(--glyph) center/contain no-repeat}
+
+/* знаки на кінцях лінії девізу */
+html[data-deco] .motto i{position:relative}
+html[data-deco] .motto i::before{content:"";position:absolute;top:-8px;width:16px;height:16px;background:var(--silver);
+  -webkit-mask:var(--glyph) center/contain no-repeat;mask:var(--glyph) center/contain no-repeat}
+html[data-deco] .motto i:first-child::before{left:-22px}
+html[data-deco] .motto i:last-child::before{right:-22px}
+@media (max-width:640px){html[data-deco] .motto i::before{display:none}}
+
+/* кути карток журналу */
+html[data-deco] .art{position:relative}
+html[data-deco] .art::before,html[data-deco] .art::after{content:"";position:absolute;width:58px;height:58px;background:var(--line2);pointer-events:none;
+  -webkit-mask:var(--corner) center/contain no-repeat;mask:var(--corner) center/contain no-repeat;transition:background-color .4s}
+html[data-deco] .art::before{top:7px;left:7px}
+html[data-deco] .art::after{right:7px;bottom:7px;transform:rotate(180deg)}
+html[data-deco] .art:hover::before,html[data-deco] .art:hover::after{background:var(--bone)}
+
+/* знак над підзаголовками статей */
+html[data-deco] .article .body h2::before{content:"";display:block;width:18px;height:18px;margin-bottom:12px;background:var(--ash);
+  -webkit-mask:var(--glyph) center/contain no-repeat;mask:var(--glyph) center/contain no-repeat}
+html[data-deco] .article>header .orn{margin-top:6px}
+
+/* ---------- візерунок тла сторінки для кожної теми (під крапковою гравюрою) ---------- */
+body{background-image:var(--pat,none),radial-gradient(var(--dot) .9px,transparent 1.2px),radial-gradient(var(--dot) .9px,transparent 1.2px);
+  background-size:var(--pat-s,auto),6px 6px,9px 9px;background-position:0 0,0 0,3px 4px}
+/* Замок: кладка з тесаного каменю */
+html[data-mood="castle"]{--pat-s:132px 88px;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='88'%3E%3Cg fill='none' stroke='%23ece8df' stroke-opacity='.045'%3E%3Cpath d='M0 .5H132M0 44.5H132M.5 0V44M66.5 44V88'/%3E%3Cpath d='M8 6h4M100 30l5 3M30 60l4-3M118 74h3' stroke-opacity='.06'/%3E%3C/g%3E%3C/svg%3E")}
+/* Костел: свинцеві ромби вітражного скла */
+html[data-mood="church"]{--pat-s:44px 66px;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='66'%3E%3Cpath d='M22 0 44 33 22 66 0 33Z' fill='none' stroke='%23f1e2c0' stroke-opacity='.04'/%3E%3C/svg%3E")}
+/* Море: хвилі-луски сейгайха */
+html[data-mood="sea"]{--pat-s:64px 32px;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32'%3E%3Cg fill='none' stroke='%23e3ecee' stroke-opacity='.05'%3E%3Cpath d='M0 32a32 32 0 0 1 64 0M8 32a24 24 0 0 1 48 0M16 32a16 16 0 0 1 32 0M-32 16a32 32 0 0 1 64 0M32 16a32 32 0 0 1 64 0'/%3E%3C/g%3E%3C/svg%3E")}
+/* Темний ліс: ялинка-«ялиночка» */
+html[data-mood="forest"]{--pat-s:36px 48px;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='48'%3E%3Cpath d='M9 4V44M9 12l-6-5M9 12l6-5M9 22l-6-5M9 22l6-5M9 32l-6-5M9 32l6-5M27 28V68M27 -4V20M27 36l-6-5M27 36l6-5M27 8l-6-5M27 8l6-5' fill='none' stroke='%23e2e7d6' stroke-opacity='.035' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* Вечірка: розсип зірочок */
+html[data-mood="party"]{--pat-s:150px 150px;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='%23f7e7d3' fill-opacity='.07'%3E%3Cpath d='M30 20q1 5 6 6q-5 1-6 6q-1-5-6-6q5-1 6-6Z'/%3E%3Cpath d='M110 64q.8 4 4.6 4.6q-3.8.8-4.6 4.6q-.8-3.8-4.6-4.6q3.8-.6 4.6-4.6Z'/%3E%3Cpath d='M62 116q1.2 6 7 7q-5.8 1.2-7 7q-1.2-5.8-7-7q5.8-1 7-7Z'/%3E%3Ccircle cx='132' cy='128' r='1.4'/%3E%3Ccircle cx='76' cy='40' r='1'/%3E%3Ccircle cx='14' cy='88' r='1.2'/%3E%3C/g%3E%3C/svg%3E")}
+/* Побачення: дамаск */
+html[data-mood="date"]{--pat-s:84px 112px;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='112'%3E%3Cg fill='none' stroke='%23f4e1e2' stroke-opacity='.05'%3E%3Cpath d='M42 18c-9 10-16 18-16 28s7 16 16 22c9-6 16-12 16-22s-7-18-16-28Z'/%3E%3Cpath d='M42 30c-4 6-7 10-7 16s3 9 7 12c4-3 7-6 7-12s-3-10-7-16Z'/%3E%3Cpath d='M26 46c-8-2-14 2-14 8M58 46c8-2 14 2 14 8M42 68v12M36 86c0-4 3-6 6-6s6 2 6 6'/%3E%3Cpath d='M0 0c0 10 6 14 0 22M84 0c0 10-6 14 0 22M0 112c0-10 6-14 0-22M84 112c0-10-6-14 0-22'/%3E%3C/g%3E%3C/svg%3E")}
+/* Робота: лляний папір */
+html[data-mood="work"]{--pat-s:5px 5px;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Cpath d='M0 .5H5M.5 0V5' stroke='%231b202a' stroke-opacity='.025'/%3E%3C/svg%3E")}
+
+/* ---------- анімації ---------- */
+.deco .flame,.wdeco .flame,.deco-side .flame{transform-box:fill-box;transform-origin:50% 100%;animation:fgFlicker 2.6s ease-in-out infinite}
+.deco .glow,.deco-side .glow{animation:fgGlow 3.4s ease-in-out infinite}
+.flap{transform-box:fill-box;transform-origin:50% 40%;animation:fgFlap .5s ease-in-out infinite alternate}
+.fly{animation:fgFly 34s linear infinite}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:fgSway 7s ease-in-out infinite alternate}
+.tw{animation:fgTwinkle 3.6s ease-in-out infinite}
+.smoke{animation:fgSmoke 9s ease-in-out infinite}
+.spots,.deco-spin{animation:fgSpin 48s linear infinite}
+.bulb{animation:fgBulb 2.8s ease-in-out infinite}
+.bglow{animation:fgGlow 2.8s ease-in-out infinite}
+.blink{transform-box:fill-box;transform-origin:50% 50%;animation:fgBlink 6s ease-in-out infinite}
+.win-lit{animation:fgGlow 5s ease-in-out infinite}
+@keyframes fgFlicker{0%,100%{transform:scale(1,1) skewX(0)}22%{transform:scale(.94,1.06) skewX(2deg)}45%{transform:scale(1.04,.95) skewX(-2deg)}70%{transform:scale(.97,1.08) skewX(1deg)}}
+@keyframes fgGlow{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes fgFlap{from{transform:scaleY(1)}to{transform:scaleY(.42)}}
+@keyframes fgFly{0%{transform:translate(-60px,var(--fy,60px))}50%{transform:translate(calc(var(--fx1,1500px) / 2),calc(var(--fy,60px) - 26px))}100%{transform:translate(var(--fx1,1500px),var(--fy,60px))}}
+@keyframes fgSway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+@keyframes fgTwinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes fgSmoke{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+@keyframes fgSpin{to{transform:rotate(360deg)}}
+@keyframes fgBulb{0%,100%{opacity:1}50%{opacity:.62}}
+@keyframes fgBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes fgIn{from{opacity:0}to{opacity:1}}
+
+@media (prefers-reduced-motion: reduce){
+  .deco *,.wdeco *,.deco-side *,.deco-foot *{animation:none!important}
+  .fly{display:none}
+  .deco-hero.first,.deco-spin,.deco-hero.first.deco-spin{animation:none!important}
+}

@@ -56,6 +56,11 @@ function api(url, body) {
 function on(name, fn) { document.addEventListener('fgm:' + name, function (e) { fn(e.detail); }); }
 function emit(name, detail) { document.dispatchEvent(new CustomEvent('fgm:' + name, { detail: detail })); }
 
+/* родини, які є серед ароматів поточної теми (для фільтрів) */
+function famsHere() {
+  return FGM.FAMS.filter(function (x) { return FGM.F.some(function (f) { return f.fam === x; }); });
+}
+
 /* ---------- посилання ---------- */
 function src(f) { return f.img; }
 function pageUrl(f) { return '/fragrance.html?id=' + encodeURIComponent(f.id); }
@@ -168,7 +173,7 @@ FGM.wish = wish; FGM.inWish = inWish; FGM.toggleWish = toggleWish;
 FGM.PB = PB; FGM.layerOf = layerOf; FGM.toggleNote = toggleNote; FGM.clearPyr = clearPyr;
 FGM.toast = toast; FGM.go = go; FGM.reveal = reveal;
 FGM.thumb = thumb; FGM.shotHTML = shotHTML; FGM.cardHTML = cardHTML; FGM.MOLD = MOLD; FGM.HEART = HEART;
-FGM.turn = turn; FGM.tilt = tilt;
+FGM.turn = turn; FGM.tilt = tilt; FGM.famsHere = famsHere;
 
 /* =====================================================================
    ЗАПУСК: модулі реєструються через FGM.module(fn), а запускаються,
@@ -177,15 +182,19 @@ FGM.turn = turn; FGM.tilt = tilt;
 var modules = [];
 FGM.module = function (fn) { modules.push(fn); };
 
-/* довідники, які рахуються з каталогу */
-function indexCatalog(list) {
+/* довідники, які рахуються з каталогу.
+   byId має УСІ аромати (wish list показує їх з будь-якої теми),
+   а F, доми й ноти — лише аромати поточної теми (js/moods.js). */
+function indexCatalog(all) {
+  var list = FGM.inMood ? all.filter(FGM.inMood) : all;
+  FGM.ALL = all;
   FGM.F = list;
   FGM.byId = {};
   FGM.HOUSES = [];
   FGM.NOTE_ALL = [];
   FGM.NOTE_BY = { top: [], heart: [], base: [] };
+  all.forEach(function (f) { FGM.byId[f.id] = f; });
   list.forEach(function (f) {
-    FGM.byId[f.id] = f;
     if (FGM.HOUSES.indexOf(f.house) < 0) FGM.HOUSES.push(f.house);
     FGM.LKEYS.forEach(function (l) {
       f[l].forEach(function (n) {

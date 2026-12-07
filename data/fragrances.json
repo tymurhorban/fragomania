@@ -26,7 +26,11 @@
     "int": 4,
     "season": "Cold",
     "desc": "Ладан, троянда і металевий акорд крові над миррою та полином. Темний, ритуальний і найвампірськіший у каталозі.",
-    "img": "/images/vlad.webp"
+    "img": "/images/vlad.webp",
+    "moods": [
+      "castle",
+      "church"
+    ]
   },
   {
     "id": "quando-rapita",
@@ -57,7 +61,11 @@
     "int": 4,
     "season": "Cold",
     "desc": "Аромат лінії UNUM, натхненний сценою божевілля з опери «Лючія ді Ламмермур». Церковний ладан, конвалія і смоли ялиці.",
-    "img": "/images/quando-rapita.webp"
+    "img": "/images/quando-rapita.webp",
+    "moods": [
+      "church",
+      "forest"
+    ]
   },
   {
     "id": "reliqvia",
@@ -89,7 +97,11 @@
     "int": 4,
     "season": "Cold",
     "desc": "Димний ладан, гвоздика і сосна, що закінчуються соковитою смородиною. Флакон-ковчег із цвяхом, як реліквія зі старої каплиці.",
-    "img": "/images/reliqvia.webp"
+    "img": "/images/reliqvia.webp",
+    "moods": [
+      "church",
+      "forest"
+    ]
   },
   {
     "id": "giorno",
@@ -121,7 +133,11 @@
     "int": 3,
     "season": "Any",
     "desc": "«Ні дня, ні години»: холодний ірис і цитрус над м’якою амброю. Тихий аромат для тих, хто живе поза часом.",
-    "img": "/images/giorno.webp"
+    "img": "/images/giorno.webp",
+    "moods": [
+      "church",
+      "work"
+    ]
   },
   {
     "id": "ombre-leather",
@@ -147,7 +163,11 @@
     "int": 4,
     "season": "Cold",
     "desc": "Темна шкіра з кардамоном і жасмином. Сухий, дорослий і дуже стриманий.",
-    "img": "/images/ombre-leather.webp"
+    "img": "/images/ombre-leather.webp",
+    "moods": [
+      "castle",
+      "date"
+    ]
   },
   {
     "id": "tuscan-leather",
@@ -176,7 +196,11 @@
     "int": 5,
     "season": "Cold",
     "desc": "Шкіра й малина з шафраном. Розкішний, насичений і трохи хижий.",
-    "img": "/images/tuscan-leather.webp"
+    "img": "/images/tuscan-leather.webp",
+    "moods": [
+      "castle",
+      "date"
+    ]
   },
   {
     "id": "tobacco-vanille",
@@ -204,7 +228,11 @@
     "int": 5,
     "season": "Cold",
     "desc": "Густий тютюн, ваніль і какао. Аромат для довгих холодних вечорів біля каміна.",
-    "img": "/images/tobacco-vanille.webp"
+    "img": "/images/tobacco-vanille.webp",
+    "moods": [
+      "party",
+      "date"
+    ]
   },
   {
     "id": "black-orchid",
@@ -234,7 +262,12 @@
     "int": 5,
     "season": "Cold",
     "desc": "Темна квіткова класика: трюфель, чорна смородина і шоколад.",
-    "img": "/images/black-orchid.webp"
+    "img": "/images/black-orchid.webp",
+    "moods": [
+      "castle",
+      "party",
+      "date"
+    ]
   },
   {
     "id": "oud-wood",
@@ -263,7 +296,12 @@
     "int": 3,
     "season": "Any",
     "desc": "М'який уд із сандалом і кардамоном. Тихий, теплий і благородний.",
-    "img": "/images/oud-wood.webp"
+    "img": "/images/oud-wood.webp",
+    "moods": [
+      "castle",
+      "forest",
+      "work"
+    ]
   },
   {
     "id": "lost-cherry",
@@ -291,7 +329,11 @@
     "int": 4,
     "season": "Cold",
     "desc": "Чорна вишня, гіркий мигдаль і лікер на теплій бальзамічній основі.",
-    "img": "/images/lost-cherry.webp"
+    "img": "/images/lost-cherry.webp",
+    "moods": [
+      "party",
+      "date"
+    ]
   },
   {
     "id": "hypnotic-poison",
@@ -316,7 +358,11 @@
     "int": 4,
     "season": "Cold",
     "desc": "Лакриця, ваніль і жасмин. Густий, загадковий і трохи небезпечний, як отруєне яблуко.",
-    "img": "/images/hypnotic-poison.webp"
+    "img": "/images/hypnotic-poison.webp",
+    "moods": [
+      "party",
+      "date"
+    ]
   },
   {
     "id": "black-opium-over-red",
@@ -344,7 +390,11 @@
     "int": 4,
     "season": "Cold",
     "desc": "Темна вишня поверх кави й ванілі. Червоне скло, як келих при свічках.",
-    "img": "/images/black-opium-over-red.webp"
+    "img": "/images/black-opium-over-red.webp",
+    "moods": [
+      "party",
+      "date"
+    ]
   },
   {
     "id": "bloody-wood",
@@ -373,7 +423,12 @@
     "int": 3,
     "season": "Cold",
     "desc": "Червоне вино, вишня й дубова бочка. Як келих у льоху замку, де вино дуже нагадує кров.",
-    "img": "/images/bloody-wood.webp"
+    "img": "/images/bloody-wood.webp",
+    "moods": [
+      "castle",
+      "forest",
+      "date"
+    ]
   },
   {
     "id": "spicebomb-dark-leather",
@@ -398,7 +453,11 @@
     "int": 5,
     "season": "Cold",
     "desc": "Чорний перець, темна шкіра й ладан. Димний, різкий і дуже нічний.",
-    "img": "/images/spicebomb-dark-leather.webp"
+    "img": "/images/spicebomb-dark-leather.webp",
+    "moods": [
+      "castle",
+      "party"
+    ]
   },
   {
     "id": "by-the-fireplace",
@@ -427,7 +486,11 @@
     "int": 3,
     "season": "Cold",
     "desc": "Димне дерево, каштан і ваніль. Як вечір біля каміна в старій кам’яній залі.",
-    "img": "/images/by-the-fireplace.webp"
+    "img": "/images/by-the-fireplace.webp",
+    "moods": [
+      "castle",
+      "forest"
+    ]
   },
   {
     "id": "encre-noire",
@@ -451,7 +514,12 @@
     "int": 3,
     "season": "Cold",
     "desc": "Ветивер і кипарис. Темний, вологий і майже чорнильний.",
-    "img": "/images/encre-noire.webp"
+    "img": "/images/encre-noire.webp",
+    "moods": [
+      "castle",
+      "forest",
+      "work"
+    ]
   },
   {
     "id": "chergui",
@@ -478,7 +546,11 @@
     "int": 4,
     "season": "Cold",
     "desc": "Гарячий вітер пустелі: мед, ладан і сіно на теплому сандалі. Як подих старої бібліотеки замку.",
-    "img": "/images/chergui.webp"
+    "img": "/images/chergui.webp",
+    "moods": [
+      "castle",
+      "church"
+    ]
   },
   {
     "id": "black-afgano",
@@ -504,7 +576,11 @@
     "int": 5,
     "season": "Cold",
     "desc": "Смолянисто-темний і важкий, як повітря в крипті. Кава й шоколад тонуть у густому пачулі.",
-    "img": "/images/black-afgano.webp"
+    "img": "/images/black-afgano.webp",
+    "moods": [
+      "castle",
+      "forest"
+    ]
   },
   {
     "id": "terroni",
@@ -530,7 +606,11 @@
     "int": 5,
     "season": "Cold",
     "desc": "Димна, землиста й смолиста, з темною ягодою всередині. Як вогнище біля стін старого замку.",
-    "img": "/images/terroni.webp"
+    "img": "/images/terroni.webp",
+    "moods": [
+      "castle",
+      "forest"
+    ]
   },
   {
     "id": "black-aoud",
@@ -555,7 +635,10 @@
     "int": 5,
     "season": "Cold",
     "desc": "Троянда й уд такої сили, що звучать як обряд. Темний, димний і майже ритуальний.",
-    "img": "/images/black-aoud.webp"
+    "img": "/images/black-aoud.webp",
+    "moods": [
+      "castle"
+    ]
   },
   {
     "id": "shalimar",
@@ -584,7 +667,11 @@
     "int": 4,
     "season": "Cold",
     "desc": "Столітня легенда: ванільний ладан на шкірі, важкий і аристократичний, як портрет у темній рамі.",
-    "img": "/images/shalimar.webp"
+    "img": "/images/shalimar.webp",
+    "moods": [
+      "church",
+      "date"
+    ]
   },
   {
     "id": "kilian-black-phantom",
@@ -613,7 +700,10 @@
     "int": 5,
     "season": "Cold",
     "desc": "Ром, чорний шоколад, кава і гіркий мигдаль. Піратський еліксир із черепом на шкатулці — солодкий і фатальний.",
-    "img": "/images/kilian-black-phantom.webp"
+    "img": "/images/kilian-black-phantom.webp",
+    "moods": [
+      "party"
+    ]
   },
   {
     "id": "kilian-angels-share",
@@ -640,7 +730,10 @@
     "int": 4,
     "season": "Cold",
     "desc": "Витриманий коньяк у дубовій бочці з корицею, праліне і теплою ваніллю.",
-    "img": "/images/kilian-angels-share.webp"
+    "img": "/images/kilian-angels-share.webp",
+    "moods": [
+      "party"
+    ]
   },
   {
     "id": "kilian-dark-lord",
@@ -671,7 +764,10 @@
     "int": 5,
     "season": "Cold",
     "desc": "Суха чорна шкіра, ветивер і гострий перець у тіні нічного жасмину. Аромат джентльмена темряви.",
-    "img": ""
+    "img": "",
+    "moods": [
+      "castle"
+    ]
   },
   {
     "id": "pdm-layton",
@@ -704,7 +800,11 @@
     "int": 4,
     "season": "Cold",
     "desc": "Пряне яблуко, кардамон і глибока ванільно-деревна база з королівським шлейфом.",
-    "img": "/images/pdm-layton.webp"
+    "img": "/images/pdm-layton.webp",
+    "moods": [
+      "party",
+      "date"
+    ]
   },
   {
     "id": "pdm-herod",
@@ -735,7 +835,10 @@
     "int": 4,
     "season": "Cold",
     "desc": "Димне листя тютюну, кориця, ладан і стручкова ваніль. Густий і оксамитовий.",
-    "img": "/images/pdm-herod.webp"
+    "img": "/images/pdm-herod.webp",
+    "moods": [
+      "church"
+    ]
   },
   {
     "id": "initio-side-effect",
@@ -762,7 +865,11 @@
     "int": 5,
     "season": "Cold",
     "desc": "П'янкий коктейль із рому, тютюну, кориці й шафрану. Гіпнотичний і провокативний.",
-    "img": "/images/initio-side-effect.webp"
+    "img": "/images/initio-side-effect.webp",
+    "moods": [
+      "party",
+      "date"
+    ]
   },
   {
     "id": "byredo-bibliotheque",
@@ -790,7 +897,10 @@
     "int": 3,
     "season": "Cold",
     "desc": "Запах старої бібліотеки: пожовклий папір, шкіряні палітурки книг, темна слива і пачулі.",
-    "img": "/images/byredo-bibliotheque.webp"
+    "img": "/images/byredo-bibliotheque.webp",
+    "moods": [
+      "date"
+    ]
   },
   {
     "id": "pdm-carlisle",
@@ -820,7 +930,10 @@
     "int": 5,
     "season": "Cold",
     "desc": "Темна троянда, шафран, пачулі й смолистий опопонакс у чорному матовому флаконі.",
-    "img": "/images/pdm-carlisle.webp"
+    "img": "/images/pdm-carlisle.webp",
+    "moods": [
+      "date"
+    ]
   },
   {
     "id": "initio-oud-for-greatness",
@@ -846,7 +959,11 @@
     "int": 5,
     "season": "Cold",
     "desc": "Концентрований натуральний уд із дорогоцінним шафраном, лавандою та пачулі.",
-    "img": "/images/initio-oud-for-greatness.webp"
+    "img": "/images/initio-oud-for-greatness.webp",
+    "moods": [
+      "castle",
+      "church"
+    ]
   },
   {
     "id": "byredo-black-saffron",
@@ -874,7 +991,11 @@
     "int": 4,
     "season": "Cold",
     "desc": "Шафран, ялівець, темна фіалка і м'яка шкіра з відтінком стиглої малини.",
-    "img": "/images/byredo-black-saffron.webp"
+    "img": "/images/byredo-black-saffron.webp",
+    "moods": [
+      "castle",
+      "forest"
+    ]
   },
   {
     "id": "creed-aventus",
@@ -906,7 +1027,11 @@
     "int": 4,
     "season": "Any",
     "desc": "Легендарний димно-фруктовий шипр із березовим дьогтем, дубовим мохом і чорною смородиною.",
-    "img": "/images/creed-aventus.webp"
+    "img": "/images/creed-aventus.webp",
+    "moods": [
+      "sea",
+      "work"
+    ]
   },
   {
     "id": "creed-royal-oud",
@@ -935,7 +1060,12 @@
     "int": 4,
     "season": "Cold",
     "desc": "Сухий аристократичний кедр, рожевий перець і благородний уд. Аромат мармуру й старого дерева.",
-    "img": "/images/creed-royal-oud.webp"
+    "img": "/images/creed-royal-oud.webp",
+    "moods": [
+      "castle",
+      "forest",
+      "work"
+    ]
   },
   {
     "id": "mancera-red-tobacco",
@@ -969,7 +1099,11 @@
     "int": 5,
     "season": "Cold",
     "desc": "Потужний кубинський тютюн, кориця, ладан і уд. Один із найстійкіших ароматів у ніші.",
-    "img": "/images/mancera-red-tobacco.webp"
+    "img": "/images/mancera-red-tobacco.webp",
+    "moods": [
+      "castle",
+      "party"
+    ]
   },
   {
     "id": "amouage-interlude-man",
@@ -1000,7 +1134,11 @@
     "int": 5,
     "season": "Cold",
     "desc": "«Синій звір»: густий оманський ладан, смоли, орегано і димна шкіра.",
-    "img": "/images/amouage-interlude-man.webp"
+    "img": "/images/amouage-interlude-man.webp",
+    "moods": [
+      "castle",
+      "church"
+    ]
   },
   {
     "id": "amouage-memoir-woman",
@@ -1035,7 +1173,10 @@
     "int": 5,
     "season": "Cold",
     "desc": "Гіркий полин, ладан, гвоздика і темна шкіра. Готичний, меланхолійний і чаклунський.",
-    "img": "/images/amouage-memoir-woman.webp"
+    "img": "/images/amouage-memoir-woman.webp",
+    "moods": [
+      "church"
+    ]
   },
   {
     "id": "mfk-baccarat-rouge-540",
@@ -1062,7 +1203,10 @@
     "int": 5,
     "season": "Any",
     "desc": "Гіркий мигдаль, шафран, сіра амбра і кедр. Кришталева солодкість із мінеральним шлейфом.",
-    "img": "/images/mfk-baccarat-rouge-540.webp"
+    "img": "/images/mfk-baccarat-rouge-540.webp",
+    "moods": [
+      "date"
+    ]
   },
   {
     "id": "mfk-oud-satin-mood",
@@ -1089,7 +1233,10 @@
     "int": 5,
     "season": "Cold",
     "desc": "Темна оксамитова троянда, огорнута лаоським удом, бензоїном і густою ваніллю.",
-    "img": "/images/mfk-oud-satin-mood.webp"
+    "img": "/images/mfk-oud-satin-mood.webp",
+    "moods": [
+      "date"
+    ]
   },
   {
     "id": "nishane-hacivat",
@@ -1118,7 +1265,11 @@
     "int": 5,
     "season": "Any",
     "desc": "Глибокий дубовий мох, суха деревина й іскристий ананас зі стамбульським характером.",
-    "img": "/images/nishane-hacivat.webp"
+    "img": "/images/nishane-hacivat.webp",
+    "moods": [
+      "sea",
+      "work"
+    ]
   },
   {
     "id": "nishane-ani",
@@ -1151,7 +1302,11 @@
     "int": 5,
     "season": "Cold",
     "desc": "Пряний імбир, зелений кардамон і чорна смородина на димній ванільно-смолистій базі.",
-    "img": "/images/nishane-ani.webp"
+    "img": "/images/nishane-ani.webp",
+    "moods": [
+      "party",
+      "date"
+    ]
   },
   {
     "id": "zoologist-squid",
@@ -1180,7 +1335,10 @@
     "int": 4,
     "season": "Cold",
     "desc": "Чорнило каракатиці, холодний церковний ладан, морська сіль і сіра амбра. Безодня океану.",
-    "img": "/images/zoologist-squid.webp"
+    "img": "/images/zoologist-squid.webp",
+    "moods": [
+      "sea"
+    ]
   },
   {
     "id": "nasomatto-baraonda",
@@ -1206,6 +1364,291 @@
     "int": 5,
     "season": "Cold",
     "desc": "П'янкий, густий односолодовий віскі, витриманий у старій дубовій бочці, з теплими амбровими й деревними відтінками.",
-    "img": "/images/nasomatto-baraonda-9369.webp"
+    "img": "/images/nasomatto-baraonda-9369.webp",
+    "moods": [
+      "party"
+    ]
+  },
+  {
+    "id": "invictus",
+    "house": "Paco Rabanne",
+    "name": "Invictus",
+    "conc": "Eau de Toilette",
+    "year": 2013,
+    "nose": "V. Nyberg, A. Flipo, D. Ropion, O. Polge",
+    "fam": "Aquatic",
+    "top": [
+      "Grapefruit",
+      "Sea notes",
+      "Mandarin"
+    ],
+    "heart": [
+      "Bay leaf",
+      "Jasmine"
+    ],
+    "base": [
+      "Guaiac wood",
+      "Oakmoss",
+      "Patchouli",
+      "Ambergris"
+    ],
+    "sweet": 2,
+    "int": 3,
+    "season": "Warm",
+    "desc": "Морська свіжість з грейпфрутом і лавром, що сідає на сухе дерево й амбру.",
+    "img": "",
+    "moods": [
+      "sea"
+    ]
+  },
+  {
+    "id": "acqua-di-gio-profondo",
+    "house": "Giorgio Armani",
+    "name": "Acqua di Giò Profondo",
+    "conc": "Eau de Parfum",
+    "year": 2020,
+    "nose": "Alberto Morillas",
+    "fam": "Aquatic",
+    "top": [
+      "Sea notes",
+      "Bergamot",
+      "Green mandarin"
+    ],
+    "heart": [
+      "Rosemary",
+      "Lavender",
+      "Cypress"
+    ],
+    "base": [
+      "Mineral notes",
+      "Patchouli",
+      "Musk"
+    ],
+    "sweet": 1,
+    "int": 3,
+    "season": "Warm",
+    "desc": "Глибока синя вода: морські ноти й бергамот над мінеральною амброю й пачулі.",
+    "img": "",
+    "moods": [
+      "sea"
+    ]
+  },
+  {
+    "id": "bvlgari-aqva",
+    "house": "Bvlgari",
+    "name": "Aqva Pour Homme",
+    "conc": "Eau de Toilette",
+    "year": 2005,
+    "nose": "Jacques Cavallier",
+    "fam": "Aquatic",
+    "top": [
+      "Mandarin",
+      "Petitgrain"
+    ],
+    "heart": [
+      "Seaweed",
+      "Santolina"
+    ],
+    "base": [
+      "Mineral amber",
+      "Cotton"
+    ],
+    "sweet": 1,
+    "int": 2,
+    "season": "Warm",
+    "desc": "Водорості, мінерали й гірка зелень. Чистий, прохолодний і трохи солоний.",
+    "img": "",
+    "moods": [
+      "sea",
+      "work"
+    ]
+  },
+  {
+    "id": "fille-en-aiguilles",
+    "house": "Serge Lutens",
+    "name": "Fille en Aiguilles",
+    "conc": "Eau de Parfum",
+    "year": 2009,
+    "nose": "Christopher Sheldrake",
+    "fam": "Woody",
+    "top": [
+      "Pine needles",
+      "Laurel"
+    ],
+    "heart": [
+      "Incense",
+      "Ginger",
+      "Candied fruits"
+    ],
+    "base": [
+      "Fir balsam",
+      "Vetiver"
+    ],
+    "sweet": 3,
+    "int": 4,
+    "season": "Cold",
+    "desc": "Соснова хвоя, ладан і смола ялиці. Як стежка крізь темний ліс до каплиці.",
+    "img": "",
+    "moods": [
+      "forest"
+    ]
+  },
+  {
+    "id": "avignon",
+    "house": "Comme des Garçons",
+    "name": "Avignon",
+    "conc": "Eau de Toilette",
+    "year": 2002,
+    "nose": "Bertrand Duchaufour",
+    "fam": "Incense",
+    "top": [
+      "Elemi",
+      "Roman chamomile"
+    ],
+    "heart": [
+      "Incense",
+      "Myrrh"
+    ],
+    "base": [
+      "Vanilla",
+      "Patchouli"
+    ],
+    "sweet": 1,
+    "int": 4,
+    "season": "Cold",
+    "desc": "Холодний камінь собору й дим кадильниці. Ладан і мирра без жодної солодкості.",
+    "img": "",
+    "moods": [
+      "church"
+    ]
+  },
+  {
+    "id": "jicky",
+    "house": "Guerlain",
+    "name": "Jicky",
+    "conc": "Eau de Parfum",
+    "year": 1889,
+    "nose": "Aimé Guerlain",
+    "fam": "Aromatic",
+    "top": [
+      "Lemon",
+      "Bergamot",
+      "Rosemary"
+    ],
+    "heart": [
+      "Lavender",
+      "Jasmine"
+    ],
+    "base": [
+      "Vanilla",
+      "Tonka bean",
+      "Civet",
+      "Incense"
+    ],
+    "sweet": 3,
+    "int": 4,
+    "season": "Cold",
+    "desc": "Важка лаванда на ванілі й тваринних нотах. Один з найстаріших парфумів, які досі продають.",
+    "img": "",
+    "moods": [
+      "church"
+    ]
+  },
+  {
+    "id": "one-million",
+    "house": "Paco Rabanne",
+    "name": "1 Million",
+    "conc": "Eau de Toilette",
+    "year": 2008,
+    "nose": "C. Raynaud, O. Pescheux, M. Girard",
+    "fam": "Amber",
+    "top": [
+      "Blood mandarin",
+      "Grapefruit",
+      "Mint"
+    ],
+    "heart": [
+      "Rose",
+      "Cinnamon",
+      "Spices"
+    ],
+    "base": [
+      "Leather",
+      "Amber",
+      "Patchouli"
+    ],
+    "sweet": 4,
+    "int": 4,
+    "season": "Cold",
+    "desc": "Пряний і солодкий: кориця, троянда і шкіра на теплій амбровій основі.",
+    "img": "",
+    "moods": [
+      "party"
+    ]
+  },
+  {
+    "id": "bleu-de-chanel",
+    "house": "Chanel",
+    "name": "Bleu de Chanel",
+    "conc": "Eau de Parfum",
+    "year": 2014,
+    "nose": "Jacques Polge",
+    "fam": "Woody",
+    "top": [
+      "Grapefruit",
+      "Lemon",
+      "Mint",
+      "Pink pepper"
+    ],
+    "heart": [
+      "Ginger",
+      "Nutmeg",
+      "Jasmine"
+    ],
+    "base": [
+      "Incense",
+      "Cedar",
+      "Sandalwood",
+      "Labdanum"
+    ],
+    "sweet": 2,
+    "int": 3,
+    "season": "Any",
+    "desc": "Цитруси й імбир на деревно-ладанній базі. Чистий, стриманий і впевнений.",
+    "img": "",
+    "moods": [
+      "work"
+    ]
+  },
+  {
+    "id": "terre-dhermes",
+    "house": "Hermès",
+    "name": "Terre d’Hermès",
+    "conc": "Eau de Toilette",
+    "year": 2006,
+    "nose": "Jean-Claude Ellena",
+    "fam": "Woody",
+    "top": [
+      "Orange",
+      "Grapefruit"
+    ],
+    "heart": [
+      "Pepper",
+      "Geranium",
+      "Flint"
+    ],
+    "base": [
+      "Vetiver",
+      "Cedar",
+      "Benzoin"
+    ],
+    "sweet": 1,
+    "int": 3,
+    "season": "Any",
+    "desc": "Апельсин, кремінь і ветивер. Сухий, мінеральний і дуже діловий.",
+    "img": "",
+    "moods": [
+      "work"
+    ]
   }
 ]

@@ -8,8 +8,11 @@
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=UnifrakturCook:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Italiana&family=Jost:wght@400;500&family=IM+Fell+English+SC&family=Playfair+Display:wght@400;700;900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,700&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/decor.css">
+<script src="js/moods.js"></script>
+<script src="js/decor.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -37,12 +40,12 @@
 <section class="hero band" id="hero" aria-label="Fragomania">
   <canvas id="fog" aria-hidden="true"></canvas>
   <div class="in">
-    <div class="hero-top"><span class="cap">Fragrance index &middot; Vol. II</span><span class="cap" id="tally"></span></div>
+    <div class="hero-top"><span class="cap" id="moodEye">Fragrance index &middot; Castle</span><span class="cap" id="tally"></span></div>
     <h1 class="word" aria-label="Fragomania"><span>FRAGOMANIA</span></h1>
-    <div class="motto" aria-hidden="true"><i></i><span>Nocte florent odores</span><i></i></div>
+    <div class="motto" aria-hidden="true"><i></i><span id="mottoTxt">Nocte florent odores</span><i></i></div>
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="intro">Довідник для тих, хто ходить нічними коридорами замку. Лише темні аромати: <em>ладан, кров вишні, вампірська солодкість і шкіра</em> замість сонця.</p>
+        <p class="intro" id="intro">Довідник для тих, хто ходить нічними коридорами замку. Лише темні аромати: <em>ладан, кров вишні, вампірська солодкість і шкіра</em> замість сонця.</p>
         <div class="ctas">
           <a class="btn solid" href="#fragrances">Каталог</a>
           <a class="btn" href="#notes">Скласти піраміду</a>
@@ -204,7 +207,7 @@
 <footer class="band">
   <div class="in">
     <div class="foot-mark" aria-hidden="true">FRAGOMANIA</div>
-    <p class="foot-motto">Nocte florent odores &middot; уночі аромати розквітають</p>
+    <p class="foot-motto" id="footMotto">Nocte florent odores &middot; уночі аромати розквітають</p>
     <div class="foot-row">
       <nav aria-label="Футер"><a href="#fragrances">Fragrances</a><a href="#notes">Notes</a><a href="#preferences">Preferences</a><a href="#wishlist">Wish list</a><a href="#boutiques">Boutiques</a><a href="#journal">Chronicles</a><a href="admin.html">Адмінка</a></nav>
       <span>&copy; 2026 Fragomania &middot; фото флаконів належать їхнім брендам</span>

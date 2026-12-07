@@ -13,7 +13,7 @@ var current = FGM.F.slice();
 var reqNo = 0;   // номер запиту: показуємо лише відповідь на останній
 
 function renderFam() {
-  $('#famchips').innerHTML = ['All'].concat(FGM.FAMS).map(function (f) {
+  $('#famchips').innerHTML = ['All'].concat(FGM.famsHere()).map(function (f) {
     var on = f === 'All' ? !st.fam : st.fam === f;
     return '<button class="chip" type="button" data-f="' + f + '" aria-pressed="' + on + '">' + (f === 'All' ? 'Всі' : FGM.FAM_UA[f]) + '</button>';
   }).join('');
@@ -31,6 +31,7 @@ function renderGrid() {
 function load() {
   renderFam();
   var p = new URLSearchParams();
+  if (FGM.mood) p.set('mood', FGM.mood);
   if (st.house) p.set('house', st.house);
   if (st.fam) p.set('fam', st.fam);
   if (st.q.trim()) p.set('q', st.q.trim());

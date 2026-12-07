@@ -21,8 +21,10 @@ const DATA_PATH = path.join(__dirname, 'data/fragrances.json');
 const WISH_PATH = path.join(__dirname, 'data/wishlists.json');
 const IMG_DIR = path.join(__dirname, 'public/images');
 
-const FAMS = ['Incense', 'Amber', 'Woody', 'Leather', 'Floral'];
-const FAM_UA = { Incense: 'Ладанні', Amber: 'Амброві', Woody: 'Деревні', Leather: 'Шкіряні', Floral: 'Квіткові' };
+const FAMS = ['Incense', 'Amber', 'Woody', 'Leather', 'Floral', 'Aromatic', 'Aquatic'];
+const FAM_UA = { Incense: 'Ладанні', Amber: 'Амброві', Woody: 'Деревні', Leather: 'Шкіряні', Floral: 'Квіткові', Aromatic: 'Ароматичні', Aquatic: 'Морські' };
+/* теми сайту («зали»), див. public/js/moods.js. Аромат без поля moods — лише в Замку */
+const MOODS = ['castle', 'church', 'sea', 'forest', 'party', 'date', 'work'];
 const SEASONS = ['Cold', 'Warm', 'Any'];
 const LKEYS = ['top', 'heart', 'base'];
 
@@ -31,6 +33,9 @@ const writeJSON = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2), 'utf
 const readFragrances = () => readJSON(DATA_PATH, []);
 const writeFragrances = (list) => writeJSON(DATA_PATH, list);
 const allNotes = (f) => [...f.top, ...f.heart, ...f.base];
+const moodsOf = (f) => (Array.isArray(f.moods) && f.moods.length ? f.moods : ['castle']);
+/* лишає аромати однієї теми; якщо тему не передали або вона невідома — весь каталог */
+const byMood = (list, mood) => (MOODS.includes(mood) ? list.filter((f) => moodsOf(f).includes(mood)) : list);
 const clamp = (v, min, max, def) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : def; };
 
 /* ---------- id з назви: транслітерація, щоб кирилиця не давала порожній id ---------- */
@@ -72,9 +77,9 @@ function removeUploaded(img) {
    ПУБЛІЧНЕ API
    ===================================================================== */
 
-// 1. Метадані: кількість, доми, усі ноти по шарах
+// 1. Метадані: кількість, доми, усі ноти по шарах (?mood= — лише одна тема)
 app.get('/api/meta', (req, res) => {
-  const list = readFragrances();
+  const list = byMood(readFragrances(), req.query.mood);
   const houses = [...new Set(list.map((f) => f.house))].map((name) => ({
     name,
     count: list.filter((f) => f.house === name).length
@@ -89,10 +94,10 @@ app.get('/api/meta', (req, res) => {
   });
 });
 
-// 2. Каталог з пошуком, фільтрами і сортуванням: /api/fragrances?q=&house=&fam=&sort=
+// 2. Каталог з пошуком, фільтрами і сортуванням: /api/fragrances?q=&house=&fam=&sort=&mood=
 app.get('/api/fragrances', (req, res) => {
-  const { house, fam, q = '', sort = 'house' } = req.query;
-  const list = readFragrances();
+  const { house, fam, q = '', sort = 'house', mood } = req.query;
+  const list = byMood(readFragrances(), mood);
   const housesOrder = [...new Set(list.map((f) => f.house))];
   const query = String(q).trim().toLowerCase();
 
@@ -124,8 +129,8 @@ app.get('/api/fragrances/:id', (req, res) => {
 
 // 4. Підбір за пірамідою нот
 app.post('/api/match/pyramid', (req, res) => {
-  const { pyramid = {}, strict = false } = req.body || {};
-  const list = readFragrances();
+  const { pyramid = {}, strict = false, mood } = req.body || {};
+  const list = byMood(readFragrances(), mood);
   const matches = list
     .map((f) => {
       let tot = 0, pts = 0;
@@ -149,8 +154,8 @@ app.post('/api/match/pyramid', (req, res) => {
 
 // 5. Підбір за вподобаннями (бал 0–100: родина 40 + солодкість 20 + сила 20 + сезон 20)
 app.post('/api/match/preferences', (req, res) => {
-  const { fams = [], sweet = 3, int = 4, season = 'Cold' } = req.body || {};
-  const matches = readFragrances()
+  const { fams = [], sweet = 3, int = 4, season = 'Cold', mood } = req.body || {};
+  const matches = byMood(readFragrances(), mood)
     .map((f) => {
       const famScore = fams.length ? (fams.includes(f.fam) ? 40 : 0) : 20;
       const swScore = 20 * (1 - Math.abs(f.sweet - Number(sweet)) / 5);
@@ -221,6 +226,7 @@ app.post('/api/fragrances', requireAdmin, upload.single('image'), (req, res) => 
     int: clamp(b.int, 1, 5, 3),
     season: SEASONS.includes(b.season) ? b.season : 'Any',
     desc: (b.desc || '').trim(),
+    moods: (() => { const m = [].concat(b.moods || []).filter((x) => MOODS.includes(x)); return m.length ? [...new Set(m)] : ['castle']; })(),
     img: req.file ? `/images/${req.file.filename}` : ''
   };
   list.push(item);

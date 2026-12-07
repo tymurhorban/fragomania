@@ -70,7 +70,7 @@ function refresh() {
   fb.disabled = !c;
   if (!c) { last = []; fb.textContent = 'Знайти аромати'; $('#pyrResults').innerHTML = ''; return; }
   var my = ++reqNo;
-  FGM.api('/api/match/pyramid', { pyramid: PB, strict: strict }).then(function (res) {
+  FGM.api('/api/match/pyramid', { pyramid: PB, strict: strict, mood: FGM.mood }).then(function (res) {
     if (my !== reqNo) return;
     last = res.matches;
     fb.textContent = 'Знайти аромати · ' + last.length;
